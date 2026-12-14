@@ -4,6 +4,14 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/D:/Apache%20NetBeans/Documents/COMP258FinalProject/src/ServerFramework/AbstractClient.java</file>
+            <file>file:/D:/Apache%20NetBeans/Documents/COMP258FinalProject/src/ServerFramework/GUIConsole.java</file>
+            <file>file:/D:/Apache%20NetBeans/Documents/COMP258FinalProject/src/ServerFramework/Envelope.java</file>
+            <file>file:/D:/Apache%20NetBeans/Documents/COMP258FinalProject/src/ServerFramework/EchoServer.java</file>
+            <file>file:/D:/Apache%20NetBeans/Documents/COMP258FinalProject/src/ServerFramework/ConnectionToClient.java</file>
+            <file>file:/D:/Apache%20NetBeans/Documents/COMP258FinalProject/src/ServerFramework/ClientConsole.java</file>
+            <file>file:/D:/Apache%20NetBeans/Documents/COMP258FinalProject/src/ServerFramework/ChatIF.java</file>
+            <file>file:/D:/Apache%20NetBeans/Documents/COMP258FinalProject/src/ServerFramework/ChatClient.java</file>
+            <file>file:/D:/Apache%20NetBeans/Documents/COMP258FinalProject/src/ServerFramework/AbstractServer.java</file>
         </group>
     </open-files>
 </project-private>
