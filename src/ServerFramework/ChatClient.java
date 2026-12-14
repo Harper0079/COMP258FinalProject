@@ -95,6 +95,10 @@ public class ChatClient extends AbstractClient {
                 clientUI.display(result.toString());
             }
 
+            if (clientUI instanceof GUIConsole) {
+                ((GUIConsole) clientUI).updateServerFileList(files);
+            }
+
         } else if (env.getCommand().equals("#ftpget")) {
             Object data = env.getArg2();
 
