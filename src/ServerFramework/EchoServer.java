@@ -11,14 +11,12 @@ import java.io.IOException;
 public class EchoServer extends AbstractServer {
 
     // Class variables *************************************************
-
     /**
      * The default port to listen on.
      */
     final public static int DEFAULT_PORT = 5555;
 
     // Constructors ****************************************************
-
     /**
      * Constructs an instance of the echo server.
      *
@@ -37,7 +35,6 @@ public class EchoServer extends AbstractServer {
     }
 
     // Instance methods ************************************************
-
     /**
      * Handles messages received from the client.
      *
@@ -75,7 +72,7 @@ public class EchoServer extends AbstractServer {
             client.setInfo("room", "lobby");
             this.sendToAllClients(userName + " has just joined.");
 
-        // Receive and save an uploaded file
+            // Receive and save an uploaded file
         } else if (env.getCommand().equals("#ftpUpload")) {
             try {
                 // Extract the filename and file contents from the Envelope
@@ -119,13 +116,32 @@ public class EchoServer extends AbstractServer {
                 // Notify the client if the file cannot be saved
                 sendDirectlyToClient("Upload failed: " + e.getMessage(), client);
             }
+        } else if (env.getCommand().equals("#ftplist")) {
+            ArrayList<String> fileNames = new ArrayList<>();
+            File uploadFolder = new File("uploads");
 
-        // Move the client to the requested chat room
+            if (uploadFolder.exists() && uploadFolder.isDirectory()) {
+                File[] files = uploadFolder.listFiles();
+
+                if (files != null) {
+                    for (File file : files) {
+                        if (file.isFile()) {
+                            fileNames.add(file.getName());
+                        }
+                    }
+                }
+            }
+
+            // Send the file list back to the requesting client
+            Envelope response = new Envelope("#ftplist", "", fileNames);
+            sendDirectlyToClient(response, client);
+
+            // Move the client to the requested chat room
         } else if (env.getCommand().equals("join")) {
             client.setInfo("room", env.getArg1());
             this.sendDirectlyToClient("You are now in " + env.getArg1(), client);
 
-        // Send a private message to a specific user
+            // Send a private message to a specific user
         } else if (env.getCommand().equals("pm")) {
             String user = env.getArg1();
             String msg = env.getArg2().toString();
@@ -133,11 +149,11 @@ public class EchoServer extends AbstractServer {
             msg = "From: " + client.getInfo("userName") + ":+" + msg;
             this.sendToAClient(msg, user);
 
-        // Broadcast a message to all connected clients
+            // Broadcast a message to all connected clients
         } else if (env.getCommand().equals("yell")) {
             this.sendToAllClients(client.getInfo("userName") + " yelled:" + env.getArg1());
 
-        // Return a list of connected users to the requesting client
+            // Return a list of connected users to the requesting client
         } else if (env.getCommand().equals("who")) {
             ArrayList<String> users = getUsers();
             env.setArg2(users);
@@ -250,7 +266,6 @@ public class EchoServer extends AbstractServer {
     }
 
     // Class methods ***************************************************
-
     /**
      * Creates and starts the server using the default port.
      *

@@ -80,8 +80,22 @@ public class ChatClient extends AbstractClient {
                 clientUI.display(users.get(i));
             }
 
-        }
+        } else if (env.getCommand().equals("#ftplist")) {
+            ArrayList<String> files = (ArrayList<String>) env.getArg2();
 
+            if (files == null || files.isEmpty()) {
+                clientUI.display("No files available on the server.");
+            } else {
+                StringBuilder result = new StringBuilder("Files available on the server:\n");
+
+                for (String fileName : files) {
+                    result.append(fileName).append("\n");
+                }
+
+                clientUI.display(result.toString());
+            }
+
+        }
     }
 
     /**
@@ -208,6 +222,8 @@ public class ChatClient extends AbstractClient {
                 String arg1 = message.substring(message.indexOf(" "), message.length());
                 arg1 = arg1.trim();
                 env = new Envelope(command, arg1);
+            } else if (message.equals("#ftplist")) {
+                env = new Envelope("#ftplist", "");
             } else if (message.indexOf("#who") == 0) {
                 env = new Envelope();
                 env.setCommand("who");
