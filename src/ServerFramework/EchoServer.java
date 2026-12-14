@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
 
 /**
  * Handles client connections, chat messages, commands, and file uploads.
@@ -136,7 +137,22 @@ public class EchoServer extends AbstractServer {
             Envelope response = new Envelope("#ftplist", "", fileNames);
             sendDirectlyToClient(response, client);
 
-            // Move the client to the requested chat room
+        } else if (env.getCommand().equals("#ftpget")) {
+            String fileName = new File(env.getArg1()).getName();
+            File requestedFile = new File(new File("uploads"), fileName);
+
+            if (!requestedFile.isFile()) {
+                sendDirectlyToClient("File not found: " + fileName, client);
+            } else {
+                try {
+                    byte[] fileData = Files.readAllBytes(requestedFile.toPath());
+                    Envelope response = new Envelope("#ftpget", fileName, fileData);
+                    sendDirectlyToClient(response, client);
+                } catch (IOException e) {
+                    sendDirectlyToClient(
+                            "Download failed: " + e.getMessage(), client);
+                }
+            }// Move the client to the requested chat room
         } else if (env.getCommand().equals("join")) {
             client.setInfo("room", env.getArg1());
             this.sendDirectlyToClient("You are now in " + env.getArg1(), client);

@@ -95,6 +95,28 @@ public class ChatClient extends AbstractClient {
                 clientUI.display(result.toString());
             }
 
+        } else if (env.getCommand().equals("#ftpget")) {
+            Object data = env.getArg2();
+
+            if (!(data instanceof byte[])) {
+                clientUI.display("Download failed: invalid file data.");
+                return;
+            }
+
+            String fileName = new File(env.getArg1()).getName();
+            File downloadFolder = new File("downloads");
+
+            try {
+                if (!downloadFolder.exists() && !downloadFolder.mkdirs()) {
+                    throw new IOException("Could not create the downloads folder.");
+                }
+
+                File downloadedFile = new File(downloadFolder, fileName);
+                Files.write(downloadedFile.toPath(), (byte[]) data);
+                clientUI.display("Download complete: " + fileName);
+            } catch (IOException e) {
+                clientUI.display("Download failed: " + e.getMessage());
+            }
         }
     }
 
@@ -224,6 +246,18 @@ public class ChatClient extends AbstractClient {
                 env = new Envelope(command, arg1);
             } else if (message.equals("#ftplist")) {
                 env = new Envelope("#ftplist", "");
+            } else if (message.equals("#ftpget")) {
+                clientUI.display("Usage: #ftpget <filename>");
+                return;
+            } else if (message.startsWith("#ftpget ")) {
+                String fileName = message.substring("#ftpget".length()).trim();
+
+                if (fileName.isEmpty()) {
+                    clientUI.display("Please enter a filename from the server list.");
+                    return;
+                }
+
+                env = new Envelope("#ftpget", fileName);
             } else if (message.indexOf("#who") == 0) {
                 env = new Envelope();
                 env.setCommand("who");
@@ -240,7 +274,8 @@ public class ChatClient extends AbstractClient {
     //Hook method implementations
     //These hooks are implemented from empty methods in the parent class
     @Override
-    protected void connectionException(Exception exception) {
+    protected void connectionException(Exception exception
+    ) {
         System.out.println("The connection to the server has been lost. Please try again");
     }
 
