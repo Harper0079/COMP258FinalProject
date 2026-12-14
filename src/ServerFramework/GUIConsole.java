@@ -131,7 +131,7 @@ public class GUIConsole extends JFrame implements ChatIF {
         Color navy = new Color(35, 64, 96);
         Color blue = new Color(52, 112, 173);
         Color green = new Color(45, 145, 95);
-        Color red = new Color(180, 65, 65);
+        Color gray = new Color(105, 115, 125);
 
         getContentPane().setBackground(windowColor);
 
@@ -169,7 +169,7 @@ public class GUIConsole extends JFrame implements ChatIF {
         styleButton(downloadB, green);
 
         styleButton(closeB, navy);
-        styleButton(quitB, red);
+        styleButton(quitB, gray);
 // Add the three main areas to the window
         add(connectionPanel, BorderLayout.NORTH);
         add(chatScrollPane, BorderLayout.CENTER);
