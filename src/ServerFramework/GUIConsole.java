@@ -32,8 +32,9 @@ public class GUIConsole extends JFrame implements ChatIF {
     // Displays chat messages received by the client
     private JTextArea messageList = new JTextArea();
 
-    // Controls for selecting a local file
+    // Controls for selecting and uploading a local file
     private JButton browseB = new JButton("Browse");
+    private JButton uploadB = new JButton("Upload");
     private JLabel selectedFileLB = new JLabel("No file selected");
 
     // Stores the file selected by the user
@@ -52,15 +53,15 @@ public class GUIConsole extends JFrame implements ChatIF {
         setSize(380, 450);
         setLayout(new BorderLayout(5, 5));
 
-        // Create a panel for the connection, chat, and file-selection controls
+        // Create a panel for the connection, chat, and file-transfer controls
         JPanel bottom = new JPanel();
 
         // Place the message area in the center and the controls at the bottom
         add("Center", messageList);
         add("South", bottom);
 
-        // Arrange the controls in seven rows and two columns
-        bottom.setLayout(new GridLayout(7, 2, 5, 5));
+        // Arrange the controls in eight rows and two columns
+        bottom.setLayout(new GridLayout(8, 2, 5, 5));
 
         // Add the server connection fields
         bottom.add(hostLB);
@@ -74,11 +75,13 @@ public class GUIConsole extends JFrame implements ChatIF {
         bottom.add(messageLB);
         bottom.add(messageTxF);
 
-        // Add the chat and file-selection buttons
+        // Add the chat and file-transfer controls
         bottom.add(openB);
         bottom.add(sendB);
         bottom.add(browseB);
         bottom.add(selectedFileLB);
+        bottom.add(uploadB);
+        bottom.add(new JLabel(""));
 
         // Add the remaining window buttons
         bottom.add(closeB);
@@ -123,6 +126,19 @@ public class GUIConsole extends JFrame implements ChatIF {
 
                     // Show the full file path when the user hovers over the name
                     selectedFileLB.setToolTipText(selectedFile.getAbsolutePath());
+                }
+            }
+        });
+
+        // Upload the selected file to the server
+        uploadB.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                if (client == null || !client.isConnected()) {
+                    display("Please connect to the server first.");
+                } else if (selectedFile == null) {
+                    display("Please select a file first.");
+                } else {
+                    client.uploadFile(selectedFile);
                 }
             }
         });

@@ -2,6 +2,7 @@ package ServerFramework;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.nio.file.Files;
 
 /**
  * This class overrides some of the methods defined in the abstract superclass
@@ -101,6 +102,25 @@ public class ChatClient extends AbstractClient {
                 clientUI.display("Could not send message to server.  Terminating client.......");
                 quit();
             }
+        }
+    }
+
+    /**
+     * Reads a selected file and sends it to the server.
+     *
+     * @param file the file selected by the user
+     */
+    public void uploadFile(File file) {
+        try {
+            byte[] fileData = Files.readAllBytes(file.toPath());
+
+            // The Envelope contains the command, filename, and file contents
+            Envelope env = new Envelope("#ftpUpload", file.getName(), fileData);
+            sendToServer(env);
+
+            clientUI.display("Upload request sent: " + file.getName());
+        } catch (IOException e) {
+            clientUI.display("Upload failed: " + e.getMessage());
         }
     }
 
