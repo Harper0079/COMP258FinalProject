@@ -1,0 +1,10 @@
+New-Item -ItemType File -Path .\Documents\ -Name NewText0.txt
+New-Item -ItemType File -Path .\Documents\ -Name NewText1.txt
+New-Item -ItemType File -Path .\Documents\ -Name NewText2.txt
+New-Item -ItemType File -Path .\Documents\ -Name NewText3.txt
+New-Item -ItemType File -Path .\Documents\ -Name NewText4.txt
+New-Item -ItemType File -Path .\Documents\ -Name NewText5.txt
+New-Item -ItemType File -Path .\Documents\ -Name NewText6.txt
+New-Item -ItemType File -Path .\Documents\ -Name NewText7.txt
+New-Item -ItemType File -Path .\Documents\ -Name NewText8.txt
+New-Item -ItemType File -Path .\Documents\ -Name NewText9.txt
