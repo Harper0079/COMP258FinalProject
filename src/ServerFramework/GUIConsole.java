@@ -177,6 +177,7 @@ public class GUIConsole extends JFrame implements ChatIF {
 
         // Send the text in the message field to the server
         sendB.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 send(messageTxF.getText());
             }
@@ -184,6 +185,7 @@ public class GUIConsole extends JFrame implements ChatIF {
 
         // Connect to the server when the Open button is clicked
         openB.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 if (client != null && client.isConnected()) {
                     display("You are already connected\n");
@@ -200,6 +202,7 @@ public class GUIConsole extends JFrame implements ChatIF {
 
         // Open a file chooser when the Browse button is clicked
         browseB.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 JFileChooser chooser = new JFileChooser();
                 int result = chooser.showOpenDialog(GUIConsole.this);
@@ -216,6 +219,7 @@ public class GUIConsole extends JFrame implements ChatIF {
         });
 
         listFilesB.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 if (client == null || !client.isConnected()) {
                     display("Please connect to the server first.");
@@ -226,6 +230,8 @@ public class GUIConsole extends JFrame implements ChatIF {
         });
 
         downloadB.addActionListener(new ActionListener() {
+            @Override
+
             public void actionPerformed(ActionEvent e) {
                 String fileName = (String) serverFileCB.getSelectedItem();
 
@@ -241,6 +247,7 @@ public class GUIConsole extends JFrame implements ChatIF {
 
         // Upload the selected file to the server
         uploadB.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 if (client == null || !client.isConnected()) {
                     display("Please connect to the server first.");
@@ -253,6 +260,7 @@ public class GUIConsole extends JFrame implements ChatIF {
         });
 
         closeB.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 if (client != null && client.isConnected()) {
                     try {
@@ -268,6 +276,7 @@ public class GUIConsole extends JFrame implements ChatIF {
         });
 
         quitB.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 if (client != null && client.isConnected()) {
                     try {
@@ -313,11 +322,14 @@ public class GUIConsole extends JFrame implements ChatIF {
      *
      * @param message the message to display
      */
+    @Override
     public void display(String message) {
+
         messageList.insert(message + "\n", 0);
     }
 
     public void updateServerFileList(ArrayList<String> files) {
+
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 serverFileCB.removeAllItems();
